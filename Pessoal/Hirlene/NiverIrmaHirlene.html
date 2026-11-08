@@ -1,0 +1,376 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feliz Aniversário, Hirlene!</title>
+
+  <style>
+    :root {
+      --rosa: #d85b82;
+      --vinho: #842b51;
+      --dourado: #c79b4b;
+      --fundo: #fff2f5;
+      --texto: #513844;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 30px 15px;
+      font-family: Georgia, "Times New Roman", serif;
+      background: linear-gradient(
+        135deg, #ffe5ed, #fff8f1, #f9dce8
+      );
+      color: var(--texto);
+      min-height: 100vh;
+    }
+
+    .cartao {
+      max-width: 95%;
+      margin: 0 auto;
+      padding: 45px 55px;
+      background: rgba(255, 255, 255, 0.97);
+      border: 1px solid #efd4dc;
+      border-radius: 22px;
+      box-shadow: 0 15px 45px rgba(132, 43, 81, .15);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cartao::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 8px;
+      background: linear-gradient(
+        90deg, var(--rosa), var(--dourado), var(--vinho)
+      );
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .decoracao {
+      font-size: 35px;
+      margin-bottom: 15px;
+    }
+
+    h1 {
+      font-size: clamp(30px, 6vw, 46px);
+      color: var(--vinho);
+      margin: 0 0 12px;
+      line-height: 1.2;
+    }
+
+    .subtitulo {
+      color: var(--rosa);
+      font-size: 19px;
+      font-style: italic;
+    }
+
+    .divisor {
+      width: 110px;
+      height: 3px;
+      margin: 25px auto;
+      background: linear-gradient(
+        90deg, transparent, var(--dourado), transparent
+      );
+    }
+
+    .mensagem {
+      font-size: 18px;
+      line-height: 1.85;
+    }
+
+    .mensagem p {
+      margin: 0 0 22px;
+      text-align: justify;
+      text-indent: 25px;
+    }
+
+    .destaque {
+      padding: 24px 28px;
+      margin: 28px 0;
+      background: #fff1f5;
+      border-left: 4px solid var(--rosa);
+      border-radius: 10px;
+      color: var(--vinho);
+      font-weight: bold;
+      text-align: center;
+      line-height: 1.7;
+      font-size: 19px;
+    }
+
+    .assinatura {
+      text-align: center;
+      margin-top: 35px;
+      font-size: 19px;
+      color: var(--vinho);
+    }
+
+    .assinatura strong {
+      display: block;
+      margin-top: 15px;
+      font-size: 24px;
+    }
+
+    .rodape {
+      text-align: center;
+      font-size: 32px;
+      margin-top: 25px;
+    }
+
+    .acoes {
+      text-align: center;
+      margin: 25px auto;
+    }
+
+    button {
+      background: linear-gradient(
+        135deg, var(--rosa), var(--vinho)
+      );
+      color: white;
+      padding: 13px 28px;
+      border: none;
+      border-radius: 30px;
+      font-size: 15px;
+      cursor: pointer;
+      box-shadow: 0 5px 15px rgba(132, 43, 81, .2);
+    }
+
+    button:hover {
+      opacity: .9;
+    }
+
+    /* Coração principal e pequenos corações flutuantes */
+
+.coracao-container {
+  position: relative;
+  width: 230px;
+  height: 170px;
+  margin: 0 auto 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.coracao-principal {
+  font-size: 105px;
+  line-height: 1;
+  position: relative;
+  z-index: 2;
+  animation: pulsar 1.6s ease-in-out infinite;
+  filter: drop-shadow(0 8px 12px rgba(220, 0, 45, .25));
+}
+
+.mini-coracao {
+  position: absolute;
+  bottom: 35px;
+  left: 50%;
+  font-size: 22px;
+  opacity: 0;
+  pointer-events: none;
+  animation: flutuar 3.5s ease-out infinite;
+}
+
+.c1 { --desvio: -85px; animation-delay: 0s; }
+.c2 { --desvio:  65px; animation-delay: .5s; }
+.c3 { --desvio: -45px; animation-delay: 1s; }
+.c4 { --desvio:  95px; animation-delay: 1.5s; }
+.c5 { --desvio: -110px; animation-delay: 2s; }
+.c6 { --desvio:  35px; animation-delay: 2.5s; }
+
+@keyframes pulsar {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.13);
+  }
+}
+
+@keyframes flutuar {
+  0% {
+    transform: translate(-50%, 0) scale(.4) rotate(-15deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  75% {
+    opacity: .85;
+  }
+  100% {
+    transform:
+      translate(calc(-50% + var(--desvio)), -155px)
+      scale(1.15)
+      rotate(20deg);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .coracao-principal,
+  .mini-coracao {
+    animation: none;
+  }
+
+  .mini-coracao {
+    display: none;
+  }
+}
+
+    @media (max-width: 600px) {
+      body {
+        padding: 12px;
+      }
+
+      .cartao {
+        padding: 30px 23px;
+      }
+
+      .mensagem {
+        font-size: 16px;
+      }
+
+      .mensagem p {
+        text-indent: 15px;
+      }
+
+      .destaque {
+        font-size: 17px;
+        padding: 20px;
+      }
+    }
+
+    @media print {
+      @page {
+        size: A4;
+        margin: 12mm;
+      }
+
+      body {
+        background: white;
+        padding: 0;
+      }
+
+      .cartao {
+        max-width: 100%;
+        padding: 20px 30px;
+        border: 1px solid #e8cbd5;
+        box-shadow: none;
+      }
+
+      .acoes {
+        display: none;
+      }
+
+      .mensagem {
+        font-size: 15px;
+        line-height: 1.55;
+      }
+
+      .mensagem p {
+        margin-bottom: 13px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="cartao">
+
+    <header>
+      <div class="coracao-container" aria-hidden="true">
+        <div class="coracao-principal">❤️</div>
+        <span class="mini-coracao c1">❤️</span>
+        <span class="mini-coracao c2">❤️</span>
+        <span class="mini-coracao c3">❤️</span>
+        <span class="mini-coracao c4">❤️</span>
+        <span class="mini-coracao c5">❤️</span>
+        <span class="mini-coracao c6">❤️</span>
+        </div>
+
+      <h1>Feliz Aniversário,<br>Hirlene!</h1>
+
+      <div class="subtitulo">
+        Uma homenagem especial para minha irmã caçula
+      </div>
+
+      <div class="divisor"></div>
+    </header>
+
+    <section class="mensagem">
+
+      <p>
+        Hoje é o dia da minha irmã caçula! Aquela que,
+        por mais que o tempo passe e a vida nos traga
+        novas responsabilidades, sempre será a
+        caçulinha da família! ❤️
+      </p>
+
+      <p>
+        É muito bom olhar para nossa história e saber
+        que sempre tivemos uma relação de carinho,
+        amizade e companheirismo. Sou muito feliz
+        por ter você como irmã e por saber que,
+        mesmo com cada um seguindo seu caminho,
+        esse carinho continua o mesmo.
+      </p>
+
+      <p>
+        Hoje você já é uma mulher adulta, construindo
+        sua própria história, vivendo novos desafios
+        e descobrindo também as alegrias e
+        responsabilidades de cuidar de uma família.
+      </p>
+
+      <p>
+        Desejo que Deus continue iluminando seus
+        caminhos, abençoando sua vida, sua família
+        e todos os seus sonhos. Que nunca faltem
+        saúde, amor, paz, motivos para sorrir e
+        coragem para conquistar tudo aquilo
+        que deseja.
+      </p>
+
+      <div class="destaque">
+        E lembre-se: não importa quantos aniversários
+        você faça, para mim você sempre será minha
+        irmãzinha caçula! 😁❤️
+      </div>
+
+      <div class="assinatura">
+        Um grande beijo do seu irmão,<br>
+        que te ama muito!
+
+        <strong>
+          Parabéns, Hirlene!<br>
+          Muitas felicidades! 🎂🥳❤️
+        </strong>
+      </div>
+
+    </section>
+
+    <div class="rodape">💖 ✨ 💖</div>
+
+  </main>
+
+  <div class="acoes">
+    <button onclick="window.print()">
+      🖨️ Imprimir / Salvar em PDF
+    </button>
+  </div>
+
+</body>
+</html>
